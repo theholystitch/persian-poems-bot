@@ -1,0 +1,52 @@
+{
+  "name": "persian-poems-bot",
+  "version": "1.1.0",
+  "description": "Persian poetry Telegram bot: 10 poets from Ganjoor, non-repeating Hafez fal with interpretation and image card, random beyt, mood poems, quiz, favorites, daily poems, inline sharing, sponsor channel, admin panel, Mini App",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test-rich-ui.cjs",
+    "fetch-fonts": "node scripts/fetch-fonts.mjs",
+    "start": "node dist/index.js",
+    "dev": "cross-env NODE_ENV=development BOT_TRANSPORT=polling nodemon",
+    "dev:webhook": "cross-env NODE_ENV=development BOT_TRANSPORT=webhook nodemon"
+  },
+  "keywords": [
+    "telegram-bot",
+    "persian",
+    "poetry",
+    "ganjoor",
+    "hafez",
+    "fal",
+    "grammy",
+    "typescript"
+  ],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.2",
+    "@types/node-cron": "^3.0.11",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@grammyjs/menu": "^1.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@sentry/node": "^10.47.0",
+    "axios": "^1.14.0",
+    "cheerio": "^1.2.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.4.1",
+    "express": "^5.2.1",
+    "grammy": "^1.42.0",
+    "mongoose": "^9.4.1",
+    "node-cron": "^3.0.3"
+  },
+  "homepage": "https://github.com/theholystitch/persian-poems-bot"
+}

@@ -1,0 +1,25 @@
+Persian Poems Bot — credits and third-party notices
+====================================================
+
+This project is licensed under the GNU General Public License v3.0
+(see LICENSE). It builds on the following works:
+
+1. persian-poems by MHMALEK (https://github.com/MHMALEK/persian-poems),
+   ISC License — the original bot this project was forked and extended
+   from (poet menus, Ganjoor fetching, daily digest scaffolding).
+
+2. HafezFaalDatabase by mahmoud-eskandari
+   (https://github.com/mahmoud-eskandari/HafezFaalDatabase), GPL-3.0 —
+   the Hafez fal interpretations vendored in
+   src/shared/hafez-fal-data.ts, re-keyed to Ganjoor ghazal numbering
+   by matching each ghazal's first line (see the file header).
+
+3. Ganjoor (https://ganjoor.net) — poem texts are fetched live from
+   Ganjoor at runtime; no poem corpus is bundled. Please respect
+   Ganjoor's terms and rate limits.
+
+4. Vazirmatn font by Saber Rastikerdar and contributors
+   (https://github.com/rastikerdar/vazirmatn), SIL Open Font License
+   1.1 — fetched into assets/fonts/ by `npm run fetch-fonts`
+   for the fal image card, with its
+   license in assets/fonts/OFL.txt.

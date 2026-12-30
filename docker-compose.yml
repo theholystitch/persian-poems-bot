@@ -1,0 +1,24 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Polling needs no public URL. For webhook mode set BOT_TRANSPORT=webhook
+      # and WEBHOOK_URL in .env, and put a reverse proxy with HTTPS in front.
+      BOT_TRANSPORT: ${BOT_TRANSPORT:-polling}
+      MONGODB_URL: mongodb://mongo:27017/persian-poems
+      PORT: 3000
+    ports:
+      - "${PUBLISH_PORT:-3000}:3000"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
