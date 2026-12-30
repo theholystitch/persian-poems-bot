@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7ecd2">
+  <meta name="description" content="مینی‌اپ شعر فارسی — فال حافظ، بیت تصادفی، بیت بر اساس حال‌وهوا و شاعران">
+  <title>شعر فارسی</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="frame" aria-hidden="true">
+    <span class="diamond diamond--tl"></span>
+    <span class="diamond diamond--tr"></span>
+    <span class="diamond diamond--bl"></span>
+    <span class="diamond diamond--br"></span>
+  </div>
+
+  <header class="app-header">
+    <div class="ornament" aria-hidden="true"><span class="diamond diamond--inline"></span></div>
+    <h1>شعر فارسی</h1>
+    <p class="subtitle">از گنجینهٔ ادب فارسی، هر بار یک بیت مهمان دلت</p>
+    <div class="ornament" aria-hidden="true"><span class="diamond diamond--inline"></span></div>
+  </header>
+
+  <main id="app">
+    <!-- 🔮 فال حافظ -->
+    <section class="tab-panel is-active" id="panel-fal" role="tabpanel" aria-labelledby="tab-fal">
+      <h2 class="panel-title">🔮 فال حافظ</h2>
+      <p class="panel-hint">نیت کن، چشم‌ها را ببند و فالت را از دیوان حافظ بگیر.</p>
+
+      <div class="card" id="fal-card">
+        <div class="card-state" id="fal-empty">
+          <p class="big-emoji" aria-hidden="true">🔮</p>
+          <p>هنوز فالی نگرفته‌ای.</p>
+          <button class="btn btn--primary" id="fal-start" type="button">نیت کردم، فال بگیر</button>
+        </div>
+
+        <div class="card-state" id="fal-loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>دیوان را باز می‌کنم…</p>
+        </div>
+
+        <div class="card-state" id="fal-error" hidden>
+          <p class="big-emoji" aria-hidden="true">🍂</p>
+          <p>نشد فال را بیاورم؛ شاید اینترنتت قطع شده باشد.</p>
+          <button class="btn btn--primary" id="fal-retry" type="button">دوباره تلاش کن</button>
+        </div>
+
+        <div class="card-state" id="fal-result" hidden>
+          <h3 class="poem-title" id="fal-title"></h3>
+          <div class="couplets" id="fal-couplets"></div>
+
+          <div class="tafsir" id="fal-tafsir" hidden>
+            <div class="ornament" aria-hidden="true"><span class="diamond diamond--inline"></span></div>
+            <h4>تفسیر فال</h4>
+            <p id="fal-tafsir-text"></p>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="fal-tafsir-btn" type="button">تفسیر فال</button>
+            <button class="btn" id="fal-again" type="button">فال دیگر</button>
+          </div>
+          <p class="source-link"><a id="fal-ganjoor-link" href="#" target="_blank" rel="noopener">خواندن این غزل در گنجور ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎲 بیت تصادفی -->
+    <section class="tab-panel" id="panel-random" role="tabpanel" aria-labelledby="tab-random" hidden>
+      <h2 class="panel-title">🎲 بیت تصادفی</h2>
+      <p class="panel-hint">یک بیت، از هر شاعری که قسمتت باشد.</p>
+
+      <div class="card" id="random-card">
+        <div class="card-state" id="random-empty">
+          <p class="big-emoji" aria-hidden="true">🎲</p>
+          <p>آماده‌ای برای یک بیت غافلگیرکننده؟</p>
+          <button class="btn btn--primary" id="random-start" type="button">یک بیت بیاور</button>
+        </div>
+
+        <div class="card-state" id="random-loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>در گنجینه می‌گردم…</p>
+        </div>
+
+        <div class="card-state" id="random-error" hidden>
+          <p class="big-emoji" aria-hidden="true">🍂</p>
+          <p>نشد بیت را بیاورم؛ شاید اینترنتت قطع شده باشد.</p>
+          <button class="btn btn--primary" id="random-retry" type="button">دوباره تلاش کن</button>
+        </div>
+
+        <div class="card-state" id="random-result" hidden>
+          <div class="couplets couplets--single" id="random-couplet"></div>
+          <p class="poet-name" id="random-poet"></p>
+          <p class="poem-name" id="random-poem-title"></p>
+          <div class="actions">
+            <button class="btn btn--primary" id="random-again" type="button">یک بیت دیگر</button>
+          </div>
+          <p class="source-link"><a id="random-ganjoor-link" href="#" target="_blank" rel="noopener">خواندن شعر کامل در گنجور ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 💭 حال‌وهوا -->
+    <section class="tab-panel" id="panel-mood" role="tabpanel" aria-labelledby="tab-mood" hidden>
+      <h2 class="panel-title">💭 حال‌وهوا</h2>
+      <p class="panel-hint">الان چه حسی داری؟ یک بیت برای همان حال.</p>
+
+      <div class="mood-chips" id="mood-chips" role="group" aria-label="انتخاب حال‌وهوا"></div>
+
+      <div class="card" id="mood-card">
+        <div class="card-state" id="mood-empty">
+          <p class="big-emoji" aria-hidden="true">💭</p>
+          <p>یکی از حال‌وهواها را انتخاب کن.</p>
+        </div>
+
+        <div class="card-state" id="mood-result" hidden>
+          <div class="couplets couplets--single" id="mood-couplet"></div>
+          <p class="poet-name" id="mood-poet"></p>
+          <div class="actions">
+            <button class="btn btn--primary" id="mood-again" type="button">یک بیت دیگر از همین حال‌وهوا</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📚 شاعران -->
+    <section class="tab-panel" id="panel-poets" role="tabpanel" aria-labelledby="tab-poets" hidden>
+      <h2 class="panel-title">📚 شاعران</h2>
+      <p class="panel-hint">برای خواندن شعر هر شاعر، در ربات شعر فارسی ادامه بده.</p>
+      <div class="poet-grid" id="poet-grid"></div>
+      <p class="panel-hint panel-hint--foot">
+        ربات: <a href="https://t.me/YourBotUsername" target="_blank" rel="noopener" dir="ltr">@YourBotUsername</a>
+      </p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" role="tablist" aria-label="بخش‌های مینی‌اپ">
+    <button class="nav-item is-active" id="tab-fal" type="button" role="tab" aria-selected="true" data-tab="fal">
+      <span class="nav-icon" aria-hidden="true">🔮</span><span>فال حافظ</span>
+    </button>
+    <button class="nav-item" id="tab-random" type="button" role="tab" aria-selected="false" data-tab="random">
+      <span class="nav-icon" aria-hidden="true">🎲</span><span>بیت تصادفی</span>
+    </button>
+    <button class="nav-item" id="tab-mood" type="button" role="tab" aria-selected="false" data-tab="mood">
+      <span class="nav-icon" aria-hidden="true">💭</span><span>حال‌وهوا</span>
+    </button>
+    <button class="nav-item" id="tab-poets" type="button" role="tab" aria-selected="false" data-tab="poets">
+      <span class="nav-icon" aria-hidden="true">📚</span><span>شاعران</span>
+    </button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
